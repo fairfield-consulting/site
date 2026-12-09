@@ -3,7 +3,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/dm-sans";
 import "~/global.css";
 
-const includeAnalytics = import.meta.env.PROD && import.meta.env.MODE === "deploy-prod";
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 ---
 
 <html
@@ -16,11 +16,11 @@ const includeAnalytics = import.meta.env.PROD && import.meta.env.MODE === "deplo
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     {
-      includeAnalytics ? (
+      import.meta.env.PROD && umamiWebsiteId ? (
         <script
           defer
           src="https://cloud.umami.is/script.js"
-          data-website-id="33451479-1d3f-41f2-868c-496fb072e706"
+          data-website-id={umamiWebsiteId}
         />
       ) : null
     }

@@ -33,8 +33,11 @@ export default Alchemy.Stack(
     const github = yield* GitHub.GitHubEnv;
     const worker = yield* Cloudflare.Website.StaticSite("website", {
       main: "./src/static-worker.ts",
-      command: stage === "prod" ? "pnpm run build --mode deploy-prod" : "pnpm run build",
+      command: "pnpm run build",
       outdir: "dist",
+      env: {
+        PUBLIC_UMAMI_WEBSITE_ID: stage === "prod" ? "33451479-1d3f-41f2-868c-496fb072e706" : "",
+      },
       ...(stage === "prod"
         ? {
             domain: "fairfieldconsulting.llc",
