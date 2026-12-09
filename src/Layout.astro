@@ -3,7 +3,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/dm-sans";
 import "~/global.css";
 
-const includeAnalytics = import.meta.env.PROD;
+const includeAnalytics = import.meta.env.PROD && import.meta.env.MODE === "deploy-prod";
 ---
 
 <html
