@@ -19,8 +19,8 @@ Run all commands from the root of the project:
 | :------------------------------- | :----------------------------------------------------------- |
 | `pnpm install --frozen-lockfile` | Installs locked dependencies                                 |
 | `pnpm dev`                       | Starts the Astro dev server at `localhost:3000`              |
-| `pnpm build`                     | Builds the production site to `./dist/`                      |
-| `pnpm preview`                   | Previews the production build locally                        |
+| `pnpm build`                     | Builds the static site to `./dist/`                          |
+| `pnpm preview`                   | Serves the local build                                       |
 | `pnpm astro ...`                 | Runs Astro CLI commands                                      |
 | `pnpm alchemy ...`               | Runs the Alchemy CLI with Node                               |
 | `pnpm alchemy dev`               | Serves the local Cloudflare Worker at `localhost:1337`       |
@@ -31,6 +31,9 @@ Run all commands from the root of the project:
 
 Site development uses Astro directly. Alchemy development runs the local Worker
 without a production deployment. The Alchemy CLI always runs with Node.
+
+Analytics requires a build with `PUBLIC_UMAMI_WEBSITE_ID` set. Alchemy supplies
+the website ID only for production deployments.
 
 ## Production state
 

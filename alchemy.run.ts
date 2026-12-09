@@ -35,6 +35,9 @@ export default Alchemy.Stack(
       main: "./src/static-worker.ts",
       command: "pnpm run build",
       outdir: "dist",
+      env: {
+        PUBLIC_UMAMI_WEBSITE_ID: stage === "prod" ? "33451479-1d3f-41f2-868c-496fb072e706" : "",
+      },
       ...(stage === "prod"
         ? {
             domain: "fairfieldconsulting.llc",

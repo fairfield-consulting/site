@@ -3,7 +3,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/dm-sans";
 import "~/global.css";
 
-const includeAnalytics = import.meta.env.PROD;
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 ---
 
 <html
@@ -16,11 +16,11 @@ const includeAnalytics = import.meta.env.PROD;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     {
-      includeAnalytics ? (
+      import.meta.env.PROD && umamiWebsiteId ? (
         <script
           defer
-          src="https://analytics.fairfieldconsulting.llc/script.js"
-          data-website-id="d1c4aa75-ec46-4208-9a7e-3d9ece5b9082"
+          src="https://cloud.umami.is/script.js"
+          data-website-id={umamiWebsiteId}
         />
       ) : null
     }
