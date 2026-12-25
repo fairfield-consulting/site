@@ -4,7 +4,7 @@
 
 ## 🧞 Commands
 
-Use Node 24 (see `.nvmrc`) and pnpm 12.11.2 (see `package.json`).
+Use Node 24 (see `.nvmrc`) and the pnpm version pinned in `package.json`.
 Alchemy requires at least Node 24.11.1 on the Node 24 line for its TypeScript loader.
 Install the native pnpm 12 executable using the
 [pnpm installation guide](https://pnpm.io/installation). Older Corepack shims do not
@@ -67,10 +67,15 @@ site and native state backend. Native CI authentication uses edge-preview
 operations; state access is not a zero-side-effect cloud read. Do not solve a
 permission failure by granting account-wide access.
 
-Backend bootstrap and upgrades can affect every app sharing the store. Confirm
-compatibility with the installed Alchemy version and those apps before any
-backend change; bootstrap can redeploy a mismatched store without `--force`.
-Keep backend changes and other production writers paused during deployment.
+Alchemy `2.0.0-beta.88` requires Cloudflare state-store protocol v9. Before
+merging the upgrade, confirm the shared Worker serves v9 and that every app using
+it runs a compatible Alchemy version. Preview and production preflight refuse
+an outdated store rather than upgrading it. Upgrading the Worker separately
+requires operator approval; clients from `2.0.0-beta.87` cannot use v9.
+
+Backend bootstrap and upgrades can affect every app sharing the store.
+Bootstrap can redeploy a mismatched store without `--force`. Keep backend
+changes and other production writers paused during deployment.
 Use the [supported Cloudflare commands](https://alchemy.run/cli/cloudflare/),
 not hand-built state or copied credentials.
 

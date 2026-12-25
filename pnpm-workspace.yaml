@@ -1,31 +1,13 @@
 allowBuilds:
-  esbuild: true
   sharp: true
   workerd: true
 
-# Exact-version exceptions for the requested, newly published Alchemy/Effect releases.
-minimumReleaseAgeExclude:
-  - "@alchemy.run/acme@2.0.0-beta.87"
-  - "@alchemy.run/cloudflare@2.0.0-beta.87"
-  - "@alchemy.run/cloudflare-runtime@2.0.0-beta.87"
-  - "@alchemy.run/docker@2.0.0-beta.87"
-  - "@alchemy.run/github@2.0.0-beta.87"
-  - "@alchemy.run/node-utils@2.0.0-beta.87"
-  - "@alchemy.run/sql@2.0.0-beta.87"
-  - "@distilled.cloud/aws@1.0.0-rc.20"
-  - "@distilled.cloud/aws4signer@1.0.0-rc.20"
-  - "@distilled.cloud/cloudflare@1.0.0-rc.20"
-  - "@distilled.cloud/core@1.0.0-rc.20"
-  - "@distilled.cloud/github@1.0.0-rc.20"
-  - "@distilled.cloud/iceberg@1.0.0-rc.20"
-  - "@effect/platform-node-shared@4.1.4"
-  - "@effect/platform-node@4.1.4"
-  - "@effect/sql-d1@4.1.4"
-  - alchemy@2.0.0-beta.87
-  - effect@4.1.4
+overrides:
+  # Cloudflare's preset requires this exact unenv prerelease.
+  "@alchemy.run/cloudflare-runtime@2.0.0-beta.88>unenv": 2.0.0-rc.24
 
 packageExtensions:
-  # Keep capnp's optional compiler separate from the site's TypeScript version.
-  capnp-es@0.0.16:
+  # Keep capnp-es's optional compiler separate from the site's TypeScript 7.
+  capnp-es@0.0.17:
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
